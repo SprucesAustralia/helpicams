@@ -1,0 +1,430 @@
+// #####################
+// Camera Management
+// #####################
+
+// Camera Dashboard
+
+.stats {
+  [class*="col-"] {
+    & > div {
+      position: relative;
+      overflow: hidden;
+      padding-right: 4rem !important;
+      cursor: pointer;
+      min-height: 100%;
+
+      &:before {
+        content: "";
+        width: 2.5rem;
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        background: $color-background--dark;
+        opacity: 0;
+        @include transition($transition);
+      }
+
+      &:after {
+        content: "";
+        width: 1rem;
+        height: 0.75rem;
+        background: url(@/images/icon__formnext.svg) no-repeat 0 0;
+        background-size: 100%;
+        position: absolute;
+        // right: 0.75rem;
+        left: calc(100% + 1rem);
+        top: 50%;
+        margin-top: -6px;
+        animation: arrow 3s linear infinite;
+        @include transition($transition);
+      }
+
+      &:hover {
+        &::before {
+          opacity: 1;
+        }
+
+        &:after {
+          opacity: 1;
+          left: calc(100% - 1.75rem);
+        }
+      }
+    }
+  }
+}
+
+.live {
+  background: rgba($color-white, 0.5);
+  @include radius(1.5rem);
+  padding: 0.5rem 0.75rem;
+  font-weight: $font-weight--600;
+  display: inline-flex;
+  align-items: center;
+  color: $color-white;
+
+  &::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    @include radius(50%);
+    border: solid 0.25rem $color-white;
+    background: $color-error;
+    margin-right: 0.5rem;
+    animation: live 1.5s linear infinite;
+  }
+}
+
+.alertSOS {
+  @include font(24px, 32px, $font-weight--600, $color-white);
+  background: $color-error;
+  width: 5rem;
+  height: 5rem;
+  @include radius(50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ripple 0.5s linear infinite;
+  user-select: none;
+
+  & > span {
+    animation: sos 1.5s linear infinite;
+    user-select: none;
+  }
+
+  &.sml {
+    @include font(18px, 26px, $font-weight--600, $color-white);
+    width: 4rem;
+    height: 4rem;
+    animation-name: rippleSml;
+  }
+}
+
+.cameras {
+  margin-top: 1.5rem;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    &__action {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      font-weight: $font-weight--500;
+
+      img {
+        height: 1rem;
+        width: auto;
+        animation: arrow 3s linear infinite;
+        margin-left: 0.5rem;
+      }
+    }
+  }
+
+  &.active {
+    .live {
+      padding: 0.25rem 0.5rem;
+    }
+
+    .block {
+      @include radius(1.5rem);
+      background: $color-background--light;
+      padding: 0.75rem;
+      position: relative;
+
+      &__body {
+        @include radius(1rem);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        height: 180px;
+        padding: 1.25rem 1.25rem 0.75rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        color: $color-white;
+        font-weight: $font-weight--500;
+
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+
+        .video {
+          height: 100%;
+          width: 100%;
+          position: absolute;
+          left: 0;
+          top: 0;
+          @include radius(1rem);
+          overflow: hidden;
+          z-index: -1;
+          background: $color-black;
+
+          &:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            background: rgba(#221e2c, 0.25);
+            z-index: 1;
+          }
+
+          video {
+            height: 100%;
+            width: 100%;
+            display: block;
+          }
+        }
+      }
+
+      &__footer {
+        display: flex;
+        align-items: center;
+        margin-top: 0.75rem;
+
+        justify-content: center; // Applied due to removal of mute & call button
+
+        .button {
+          // z-index: 2;
+          // position: relative;
+
+          &:not(.enlarge) {
+            @include scale(1);
+            @include transition($transition);
+
+            &:hover {
+              @include scale(1.25);
+            }
+          }
+
+          &.enlarge {
+            img {
+              @include scale(1);
+              @include transition($transition);
+            }
+
+            &:hover {
+              img {
+                @include scale(1.25);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.sos {
+    .block {
+      @include radius(1.5rem);
+      height: 250px;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background: $color-black;
+
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+
+      padding: 1rem 1.5rem;
+      color: $color-white;
+      font-weight: $font-weight--500;
+
+      &:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        background: rgba(#221e2c, 0.5);
+        z-index: -1;
+      }
+
+      video {
+        height: 100%;
+        width: 100%;
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        @include radius(1.5rem);
+      }
+
+      &__header {
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+
+        .button {
+          margin-left: auto;
+          animation: heartBeat 2s ease-in-out infinite;
+          z-index: 2;
+          position: relative;
+
+          &:hover {
+            animation-play-state: paused;
+          }
+        }
+      }
+
+      &__footer {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .alertSOS {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        @include translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+// Camera Listings
+
+.site-camera-listing {
+  .sos {
+    .alertSOS {
+      @extend .sml;
+    }
+  }
+}
+
+// Camera Details
+
+.camera-details {
+  .screen {
+    width: 100%;
+    height: 100px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    @include radius(0.75rem);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    position: relative;
+    background: $color-black;
+
+    @include media-breakpoint-down(lg) {
+      & {
+        height: 500px;
+      }
+    }
+
+    @include media-breakpoint-down(md) {
+      & {
+        height: 300px;
+      }
+    }
+
+    video {
+      height: 100%;
+      width: 100%;
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      @include radius(0.75rem);
+    }
+
+    .alertSOS {
+      position: absolute;
+      right: 2rem;
+      top: 2rem;
+    }
+  }
+
+  // .button {
+  //   width: 2.5rem;
+  //   height: 2.5rem;
+  //   @include radius(50%);
+  //   display: flex;
+  //   @include scale(1);
+  //   @include transition($transition);
+
+  //   svg {
+  //     margin: auto;
+  //     height: 1rem;
+  //     width: auto;
+  //   }
+
+  //   &:hover {
+  //     @include scale(1.25);
+  //   }
+
+  //   &.mute {
+  //     background: $color-background--dark;
+
+  //     svg {
+  //       path {
+  //         fill: $color-primary;
+  //       }
+  //     }
+  //   }
+
+  //   &.call {
+  //     background: $color-success;
+
+  //     svg {
+  //       path {
+  //         fill: $color-white;
+  //       }
+  //     }
+
+  //     &.end {
+  //       background: $color-error;
+  //     }
+  //   }
+  // }
+}
+
+.cameras.slider.vertical {
+  .block {
+    height: calc((100vh - (90px + 4rem + 28px + 1.5rem + 1rem)) / 3);
+
+    .alertSOS {
+      @extend .sml;
+    }
+  }
+
+  &.active {
+    .block {
+      background: none;
+      padding: 0;
+
+      &__body {
+        height: 100%;
+      }
+
+      &__footer {
+        display: none;
+      }
+    }
+  }
+}
+
+// Register Camera
+
+.qr {
+  border: solid 2px $color-background--dark;
+  padding: 2rem;
+  @include radius(2rem);
+  margin-bottom: 1rem;
+}

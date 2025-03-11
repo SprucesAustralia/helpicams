@@ -1,0 +1,319 @@
+/////////////////////////
+// React Select
+/////////////////////////
+
+.form-selectbox {
+  position: relative;
+
+  & > label {
+    @include font__size(14px);
+    @include line__height(22px);
+    font-weight: $font-weight--400;
+    color: $color-text;
+    position: absolute;
+    z-index: 2;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    padding: 0.875rem 1.25rem;
+    top: 1px;
+    left: 1px;
+    height: calc(100% - 2px);
+    opacity: 1;
+
+    sup {
+      color: $color-error;
+    }
+  }
+
+  &.focused {
+    & > label {
+      opacity: 1;
+      transform: scale(1) translateY(-25px) translateX(0rem);
+      color: $color-text--light;
+      @include font__size(12px);
+      @include line__height(20px);
+      font-weight: $font-weight--500;
+
+      &:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0.875rem 0.75rem;
+        height: 1.25rem;
+        @include radius(0.25rem);
+        background: $color-white;
+      }
+    }
+  }
+
+  .react-select {
+    &__control {
+      background: $color-white;
+      @include radius(1rem);
+      border: solid 1px $color-text--light;
+      min-height: auto;
+      box-shadow: none;
+
+      &:hover {
+        border-color: $color-text--light;
+      }
+
+      &:focus {
+        background: $color-white;
+        border-color: $color-text--light;
+        color: $color-text;
+        box-shadow: none;
+        outline: none;
+      }
+
+      &--is-focused,
+      &--menu-is-open {
+        background: $color-white;
+        border-color: $color-text--light;
+        color: $color-text;
+        box-shadow: none;
+        outline: none;
+      }
+    }
+
+    &__value-container {
+      display: flex;
+      flex-wrap: nowrap;
+      padding: 0.875rem 1.25rem;
+      @include line__height(22px);
+    }
+
+    &__custom-label {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    &__single-value {
+      margin: 0;
+      @include font__size(14px);
+      @include line__height(22px);
+      font-weight: $font-weight--400;
+      color: $color-text;
+
+      .react-select__custom-label {
+        display: none;
+      }
+
+      & + input {
+        @include line__height(22px);
+      }
+    }
+
+    &__input-container {
+      padding: 0;
+      margin: 0;
+      @include font__size(14px);
+      @include line__height(22px);
+      font-weight: $font-weight--400;
+      color: $color-text;
+    }
+
+    &__placeholder {
+      padding: 0;
+      margin: 0;
+      @include font__size(14px);
+      @include line__height(22px);
+      font-weight: $font-weight--400;
+      color: $color-text;
+    }
+
+    &__indicator {
+      padding: 0;
+      width: 3rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    &__indicator-separator {
+      background-color: $color-text--light;
+      margin-top: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    &__clear-indicator {
+      position: relative;
+
+      svg {
+        display: none;
+      }
+
+      &:after {
+        content: "";
+        background: url("@/images/icon__times.svg") no-repeat 0 0;
+        background-size: 0.75rem;
+        width: 0.75rem;
+        height: 0.75rem;
+      }
+    }
+
+    &__dropdown-indicator {
+      position: relative;
+      color: $color-text--light;
+
+      svg {
+        fill: $color-text--light;
+      }
+
+      &:hover {
+        color: $color-text--light;
+      }
+    }
+
+    &__control--menu-is-open {
+      .react-select__dropdown-indicator {
+        &:after {
+          @include rotate(180deg);
+        }
+      }
+    }
+
+    &__menu {
+      z-index: 4;
+      overflow: hidden;
+      min-width: 200px;
+      box-shadow: none;
+      border: 1px solid $color-text--light;
+      @include radius(1rem);
+      background: $color-white;
+      padding: 0.25rem 0.75rem;
+      @include font__size(14px);
+      @include line__height(22px);
+      color: $color-text;
+      font-weight: $font-weight--500;
+      margin-top: 0.25rem;
+    }
+
+    &__menu-list {
+      padding-bottom: 0;
+      padding-top: 0;
+      max-height: 194px;
+      overflow-x: hidden;
+
+      &::-webkit-scrollbar {
+        width: 0.25rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: none;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $color-background--dark;
+        outline: none;
+        @include radius(1rem);
+      }
+    }
+
+    &__menu-notice {
+      @include font__size(12px);
+      @include line__height(20px);
+      font-weight: $font-weight--400;
+      color: $color-error;
+    }
+
+    &__option {
+      @include font__size(14px);
+      @include line__height(22px);
+      color: $color-text;
+      font-weight: $font-weight--400;
+      padding: 0.5rem 0.75rem;
+      @include radius(0);
+      display: flex;
+      align-items: center;
+      @include transition($transition);
+      border-bottom: solid 1px $color-background--light;
+      cursor: pointer;
+
+      &--is-selected {
+        background: none !important;
+        color: $color-primary !important;
+        font-weight: $font-weight--600;
+      }
+
+      &--is-focused {
+        background: none;
+        color: $color-primary;
+      }
+
+      &:last-child {
+        border: none;
+      }
+    }
+
+    &__multi-value {
+      background: $color-background--light;
+      margin: 1px 4px 1px 0;
+      @include radius(0.25rem);
+
+      &__label {
+        color: $color-text;
+        @include font__size(10px);
+        @include line__height(18px);
+        font-weight: $font-weight--500;
+        padding: 0 0 0 8px;
+      }
+
+      &__remove {
+        padding: 0 2px;
+
+        svg {
+          fill: $color-primary;
+        }
+
+        &:hover {
+          background: none;
+
+          svg {
+            fill: $color-error;
+          }
+        }
+      }
+    }
+  }
+
+  .react-select--is-disabled {
+    .react-select {
+      &__control {
+        border-color: $gray-400;
+
+        &__single-value {
+          color: $gray-500;
+        }
+
+        &__placeholder {
+          color: $gray-500;
+        }
+      }
+
+      &__indicator-separator {
+        background-color: $gray-400;
+      }
+
+      &__dropdown-indicator {
+        color: $gray-400;
+
+        svg {
+          fill: $gray-400;
+        }
+      }
+    }
+
+    & + label {
+      color: $gray-500;
+    }
+  }
+}

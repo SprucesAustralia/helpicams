@@ -1,0 +1,105 @@
+// #####################
+// Dropdown
+// #####################
+
+.dropdown {
+  &-toggle {
+    background: $color-background--light;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 1rem;
+    @include font__size(14px);
+    @include line__height(22px);
+    font-weight: $font-weight--500;
+    color: $color-text;
+    @include radius(1rem);
+    font-family: $font-primary;
+    display: flex;
+    align-items: center;
+
+    @include media-breakpoint-down(md) {
+      & {
+        justify-content: space-between;
+      }
+    }
+
+    svg,
+    img {
+      height: 0.875rem;
+      width: auto;
+      margin-left: 0.75rem;
+    }
+
+    &.has-icon {
+      &:after {
+        display: none;
+      }
+    }
+
+    &:after {
+      margin-left: 0.75rem;
+      content: "";
+      border: none;
+      background: url(@/images/icon__dropdown.svg) no-repeat 0 0;
+      background-size: 13px 8px;
+      width: 13px;
+      height: 8px;
+      @include transition($transition);
+    }
+
+    &.show {
+      &:after {
+        @include rotate(180deg);
+      }
+    }
+
+    &.show,
+    &:hover,
+    &:active {
+      background: $color-background--light !important;
+      border: none !important;
+      outline: none;
+      box-shadow: none;
+      color: $color-text !important;
+    }
+  }
+
+  &-menu {
+    box-shadow: none;
+    border: 1px solid $color-text--light;
+    @include radius(1rem);
+    background: $color-white;
+    padding: 0.25rem 0.75rem;
+    @include font__size(14px);
+    @include line__height(22px);
+    color: $color-text;
+    font-weight: $font-weight--500;
+    margin-top: 0.25rem;
+
+    @include media-breakpoint-up(md) {
+      width: 220px;
+    }
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+    @include font__size(14px);
+    @include line__height(22px);
+    color: $color-text;
+    font-weight: $font-weight--400;
+    padding: 0.5rem 0.75rem;
+    @include radius(0px);
+
+    &:not(:first-child) {
+      border-top: solid 1px $color-background--light;
+    }
+
+    &:hover {
+      color: $color-primary;
+      background: none;
+    }
+  }
+}

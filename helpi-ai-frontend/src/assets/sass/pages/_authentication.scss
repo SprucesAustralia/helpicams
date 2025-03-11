@@ -1,0 +1,106 @@
+// ##############################
+// Authentication Pages
+// ##############################
+
+.site-authentication {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  @include media-breakpoint-down(xl) {
+    & {
+      padding: 2rem 0;
+    }
+  }
+
+  &:before {
+    content: "";
+    width: 700px;
+    height: 700px;
+    @include radius(700px);
+    background: rgba(157, 54, 159, 0.2);
+    filter: blur(200px);
+    position: absolute;
+    right: -350px;
+    top: -350px;
+  }
+
+  .logo {
+    height: 10rem;
+    width: auto;
+  }
+
+  .block {
+    @include radius(1.5rem);
+    background: $color-white;
+    box-shadow: 0px 10px 40px 0px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(2px);
+    padding: 2.5rem 2rem;
+
+    @include media-breakpoint-down(md) {
+      & {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    & > h1,
+    & > p {
+      text-align: center;
+    }
+  }
+
+  .circle {
+    @include radius(50%);
+    position: absolute;
+    z-index: -1;
+    // @include radius(30% 50% 20% 40%);
+    // animation: blobTransform 30s ease-in-out infinite alternate both,
+    //   blobMovement 60s ease-in-out infinite both;
+
+    @include media-breakpoint-down(xl) {
+      & {
+        display: none;
+      }
+    }
+
+    &.sml {
+      left: 3.5rem;
+      top: calc(-184px / 2);
+      width: 184px;
+      height: 184px;
+      background: linear-gradient(
+        0deg,
+        #2e5a76 -11.8%,
+        rgba(255, 255, 255, 0) 54.44%
+      );
+
+      backdrop-filter: blur(2px);
+    }
+
+    &.mid {
+      width: 272px;
+      height: 272px;
+      left: 25%;
+      bottom: calc(-272px / 2);
+      background: linear-gradient(
+        180deg,
+        rgba(46, 90, 118, 0.6) -4.82%,
+        rgba(255, 255, 255, 0) 68.08%
+      );
+
+      backdrop-filter: blur(2px);
+    }
+
+    &.lrg {
+      width: 944px;
+      height: 944px;
+      background: linear-gradient(
+        170deg,
+        #2e5a76 6.47%,
+        rgba(255, 255, 255, 0) 68.89%
+      );
+      right: -80px;
+      bottom: -270px;
+    }
+  }
+}

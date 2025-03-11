@@ -1,0 +1,253 @@
+// #####################
+// Reset
+// #####################
+
+* {
+  outline: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::-moz-selection {
+  background: $color-background--light;
+  color: $color-primary;
+}
+
+::selection {
+  background: $color-background--light;
+  color: $color-primary;
+}
+
+::-webkit-scrollbar {
+  width: 0.25rem;
+}
+
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: $color-background--dark;
+  outline: none;
+  @include radius(1rem);
+}
+
+.bg {
+  &-background--light {
+    background: $color-background--light !important;
+  }
+
+  &-primary {
+    background: $color-primary !important;
+  }
+
+  &-background--dark {
+    background: $color-background--dark !important;
+  }
+}
+
+.rounded {
+  border-radius: 0.5rem !important;
+
+  &--16 {
+    border-radius: 1rem !important;
+  }
+
+  &--20 {
+    border-radius: 1.25rem !important;
+  }
+
+  &--24 {
+    border-radius: 1.5rem !important;
+  }
+}
+
+.color {
+  &-primary {
+    color: $color-primary !important;
+  }
+
+  &-light {
+    color: $color-text--light !important;
+  }
+
+  &-md-light {
+    @include media-breakpoint-up(md) {
+      & {
+        color: $color-text--light !important;
+      }
+    }
+  }
+
+  &-white {
+    color: $color-white !important;
+  }
+
+  &-black {
+    color: $color-black !important;
+  }
+
+  &-error {
+    color: $color-error !important;
+  }
+}
+
+.text {
+  &--nowrap {
+    white-space: nowrap !important;
+  }
+}
+
+.weight {
+  &-400 {
+    font-weight: $font-weight--400 !important;
+  }
+
+  &-500 {
+    font-weight: $font-weight--500 !important;
+  }
+
+  &-600 {
+    font-weight: $font-weight--600 !important;
+  }
+
+  &-700 {
+    font-weight: $font-weight--700 !important;
+  }
+}
+
+.break-word {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  word-break: break-all !important;
+  hyphens: auto !important;
+}
+
+hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: solid 1px $color-text--light;
+  opacity: 1;
+
+  &.dashed {
+    border-style: dashed;
+  }
+
+  &.light {
+    border-color: $color-background--light;
+  }
+}
+
+strong {
+  font-weight: $font-weight--600 !important;
+}
+
+.m-3\.5 {
+  margin: 1.25rem !important;
+}
+
+.ms-3\.5 {
+  margin-left: 1.25rem !important;
+}
+
+.me-3\.5 {
+  margin-right: 1.25rem !important;
+}
+
+.mt-3\.5 {
+  margin-top: 1.25rem !important;
+}
+
+.mb-3\.5 {
+  margin-bottom: 1.25rem !important;
+}
+
+.p-3\.5 {
+  padding: 1.25rem !important;
+}
+
+.ps-3\.5 {
+  padding-left: 1.25rem !important;
+}
+
+.pe-3\.5 {
+  padding-right: 1.25rem !important;
+}
+
+.pt-3\.5 {
+  padding-top: 1.25rem !important;
+}
+
+.pb-3\.5 {
+  padding-bottom: 1.25rem !important;
+}
+
+.h-md-100 {
+  @include media-breakpoint-up(md) {
+    & {
+      height: 100% !important;
+    }
+  }
+}
+
+.img {
+  &-w-16 {
+    width: 16px !important;
+    height: auto;
+  }
+
+  &-h-12 {
+    height: 12px !important;
+    width: auto;
+  }
+
+  &-h-16 {
+    height: 16px !important;
+    width: auto;
+  }
+
+  &-h-20 {
+    height: 20px !important;
+    width: auto;
+  }
+}
+
+.animation {
+  &__arrowY {
+    animation: arrowY 1.5s linear infinite;
+  }
+}
+
+.w-md-auto {
+  @include media-breakpoint-up(md) {
+    & {
+      width: auto !important;
+    }
+  }
+}
+
+.h-lg-100 {
+  @include media-breakpoint-up(lg) {
+    & {
+      height: 100% !important;
+    }
+  }
+}
+
+.h-md-100 {
+  @include media-breakpoint-up(md) {
+    & {
+      height: 100% !important;
+    }
+  }
+}
+
+.zIndex {
+  &--1 {
+    z-index: 1 !important;
+  }
+}

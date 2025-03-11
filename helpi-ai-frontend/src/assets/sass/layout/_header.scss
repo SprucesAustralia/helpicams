@@ -1,0 +1,115 @@
+// #####################
+// Header
+// #####################
+
+.site-header {
+  & > span {
+    padding: 0.875rem 1rem;
+    display: flex;
+    align-items: center;
+    @include radius(1rem);
+
+    @include media-breakpoint-down(xl) {
+      & {
+        padding: 0.5rem 1rem;
+        @include radius(0.5rem);
+      }
+    }
+
+    &:first-of-type {
+      margin-left: auto;
+    }
+
+    &:not(:first-of-type) {
+      margin-left: 1rem;
+
+      @include media-breakpoint-down(xl) {
+        & {
+          margin-left: auto;
+        }
+      }
+    }
+  }
+
+  .logo {
+    margin-right: 1.5rem;
+
+    @include media-breakpoint-up(xl) {
+      & {
+        display: none;
+      }
+    }
+
+    img {
+      height: 3rem;
+      width: auto;
+      display: block;
+    }
+  }
+
+  h1 {
+    @include media-breakpoint-down(xl) {
+      & {
+        @include font(20px, 28px, $font-weight--600, $color-text);
+      }
+    }
+  }
+
+  .toggle {
+    background: $color-primary;
+    width: 2rem;
+    height: 2rem;
+    @include radius(2rem);
+    display: flex;
+    margin-left: 1rem;
+
+    @include media-breakpoint-up(xl) {
+      & {
+        display: none !important;
+      }
+    }
+
+    svg {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 400ms;
+      -moz-user-select: none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      width: 90%;
+      height: 90%;
+      display: block;
+
+      .line {
+        fill: none;
+        transition: stroke-dasharray 400ms, stroke-dashoffset 400ms;
+        stroke: $color-white;
+        stroke-width: 5.5;
+        stroke-linecap: round;
+      }
+
+      .top {
+        stroke-dasharray: 40 121;
+      }
+
+      .bottom {
+        stroke-dasharray: 40 121;
+      }
+    }
+
+    &.active {
+      svg {
+        transform: rotate(45deg);
+
+        .top {
+          stroke-dashoffset: -68px;
+        }
+
+        .bottom {
+          stroke-dashoffset: -68px;
+        }
+      }
+    }
+  }
+}

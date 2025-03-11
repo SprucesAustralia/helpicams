@@ -1,0 +1,132 @@
+/////////////////////////
+// Phone No.
+/////////////////////////
+
+.form-phone-input {
+  font-family: $font-primary;
+  @include font__size(14px);
+  @include line__height(22px);
+  font-weight: $font-weight--400;
+  color: $color-text;
+  @include radius(1rem);
+  outline: none;
+  background: $color-white;
+  border: solid 1px $color-text--light;
+  padding: 0.875rem 1.25rem;
+  position: relative;
+
+  &:focus {
+    background: $color-white;
+    border-color: $color-text--light;
+    color: $color-text;
+    box-shadow: none;
+  }
+
+  & > label {
+    @include font__size(14px);
+    @include line__height(22px);
+    font-weight: $font-weight--400;
+    color: $color-text;
+    position: absolute;
+    z-index: 2;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    padding: 0.875rem 1.25rem;
+    top: 0px;
+    left: 0;
+    height: calc(100% - 2px);
+    opacity: 1;
+
+    sup {
+      color: $color-error;
+    }
+  }
+
+  &.focused {
+    & > label {
+      opacity: 1;
+      transform: scale(1) translateY(-25px) translateX(0rem);
+      color: $color-text--light;
+      @include font__size(12px);
+      @include line__height(20px);
+      font-weight: $font-weight--500;
+
+      &:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0.875rem 0.75rem;
+        height: 1.25rem;
+        @include radius(0.25rem);
+        background: $color-white;
+      }
+    }
+  }
+
+  .PhoneInputInput {
+    border: none;
+    background: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    font-family: $font-primary;
+    @include font__size(14px);
+    @include line__height(22px);
+    font-weight: $font-weight--400;
+    color: $color-text;
+
+    // &::-webkit-input-placeholder {
+    //   color: $color-disabled;
+    //   opacity: 1;
+    // }
+
+    // &:-ms-input-placeholder {
+    //   color: $color-disabled;
+    //   opacity: 1;
+    // }
+
+    // &::placeholder {
+    //   color: $color-disabled;
+    //   opacity: 1;
+    // }
+  }
+
+  .PhoneInputCountry {
+    margin-left: 0.5rem;
+    margin-right: 0;
+    order: 1;
+  }
+
+  .PhoneInputCountryIcon {
+    height: 20px;
+    width: auto;
+  }
+
+  .PhoneInputCountrySelectArrow {
+    border: none;
+    width: auto;
+    height: auto;
+    position: relative;
+    width: auto;
+    height: 20px;
+    transform: none;
+    opacity: 1;
+    margin-left: 0.5rem;
+    display: flex;
+    align-items: center;
+
+    &:after {
+      content: "";
+      width: 11px;
+      height: 7px;
+      background: url(@/images/icon__dropdown.svg) no-repeat 0 0;
+      display: block;
+    }
+  }
+}

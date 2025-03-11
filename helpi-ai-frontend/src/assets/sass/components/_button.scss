@@ -1,0 +1,106 @@
+// #####################
+// Button
+// #####################
+
+.button {
+  font-family: $font-primary;
+  @include font__size(14px);
+  @include line__height(22px);
+  font-weight: $font-weight--500;
+  color: $color-primary;
+  @include radius(1rem);
+  border-style: solid;
+  border-width: 1px;
+  border-color: $color-background--light;
+  box-shadow: none;
+  outline: none;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  vertical-align: top;
+  padding: 0.875rem 1rem;
+  @include transition($transition);
+  background: $color-background--light;
+  color: $color-black;
+  user-select: none;
+
+  &.primary {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-white;
+
+    &:hover {
+      background: $color-primary--dark;
+      border-color: $color-primary--dark;
+    }
+  }
+
+  &.danger {
+    background: $color-error;
+    border-color: $color-error;
+    color: $color-white;
+
+    &:hover {
+      background: darken($color-error, 10%);
+      border-color: darken($color-error, 10%);
+    }
+  }
+
+  &.success {
+    background: $color-success;
+    border-color: $color-success;
+    color: $color-white;
+
+    &:hover {
+      background: darken($color-success, 10%);
+      border-color: darken($color-success, 10%);
+    }
+  }
+
+  &.disabled {
+    background: $color-background--light;
+    border-color: $color-background--light;
+    color: $color-text--light;
+    pointer-events: none;
+  }
+
+  &.readOnly {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &.custom {
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    color: $color-text;
+    font-weight: $font-weight--500;
+    font-family: $font-primary;
+    @include font__size(14px);
+    @include line__height(22px);
+
+    &.button--registration {
+      @include font__size(18px);
+      @include line__height(26px);
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &-group {
+    display: flex;
+    align-items: center;
+
+    .button {
+      &:not(:first-child) {
+        margin-left: 1rem;
+      }
+    }
+  }
+}

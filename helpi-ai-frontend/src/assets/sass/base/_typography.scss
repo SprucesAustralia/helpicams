@@ -1,0 +1,84 @@
+// #####################
+// Typography
+// #####################
+
+html {
+  @include font__size(16px);
+}
+
+body {
+  color: $color-text;
+  font-weight: $font-weight--400;
+  font-family: $font-primary;
+  @include font__size(14px);
+  @include line__height(22px);
+}
+
+a {
+  text-decoration: none;
+  color: $color-text;
+
+  &:hover {
+    text-decoration: none;
+    color: $color-primary;
+  }
+
+  &.underlined {
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-primary;
+  margin: 0 0 1.5rem;
+}
+
+h1 {
+  @include font(24px, 32px, $font-weight--600, $color-text);
+}
+
+h2 {
+  @include font(22px, 30px, $font-weight--500, $color-text);
+}
+
+h3 {
+  @include font(20px, 28px, $font-weight--500, $color-text);
+}
+
+h4 {
+  @include font(18px, 26px, $font-weight--500, $color-text);
+}
+
+h5 {
+  @include font(16px, 24px, $font-weight--500, $color-text);
+}
+
+h6 {
+  @include font(14px, 22px, $font-weight--500, $color-text);
+}
+
+.text {
+  &--xlrg {
+    @include font__size(32px);
+    @include line__height(40px);
+  }
+
+  &--lrg {
+    @include font__size(16px);
+    @include line__height(24px);
+  }
+
+  &--sml {
+    @include font__size(12px);
+    @include line__height(20px);
+  }
+}

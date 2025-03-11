@@ -1,0 +1,284 @@
+/////////////////////////
+// Date Time Picker
+/////////////////////////
+
+.form-datetime-picker {
+  position: relative;
+  z-index: 3;
+
+  &:after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: url(@/images/icon__calendar.svg) no-repeat 0 0;
+    background-size: 100%;
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    @include translate(0, -50%);
+  }
+
+  & > label {
+    @include font__size(14px);
+    @include line__height(22px);
+    font-weight: $font-weight--400;
+    color: $color-text;
+    position: absolute;
+    z-index: 2;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    padding: 0.875rem 1.25rem;
+    top: 1px;
+    left: 1px;
+    height: calc(100% - 2px);
+    opacity: 1;
+
+    sup {
+      color: $color-error;
+    }
+  }
+
+  &.focused {
+    & > label {
+      opacity: 1;
+      transform: scale(1) translateY(-25px) translateX(0rem);
+      color: $color-text--light;
+      @include font__size(12px);
+      @include line__height(20px);
+      font-weight: $font-weight--500;
+
+      &:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0.875rem 0.75rem;
+        height: 1.25rem;
+        @include radius(0.25rem);
+        background: $color-white;
+      }
+    }
+  }
+
+  .react-datepicker {
+    &-wrapper {
+      display: block;
+    }
+
+    &__input-container {
+      display: block;
+
+      input {
+        @extend .form-control;
+        padding-right: 3.75rem;
+      }
+    }
+
+    box-shadow: none;
+    border: 1px solid $color-text--light;
+    @include radius(1rem);
+    background: $color-white;
+    @include font__size(14px);
+    @include line__height(22px);
+    color: $color-text;
+    font-family: $font-primary;
+
+    &-popper {
+      .react-datepicker__triangle {
+        fill: $color-background--light;
+        color: $color-background--light;
+        stroke: $color-text--light;
+      }
+    }
+
+    &__header {
+      background: $color-background--light;
+      border-bottom: 1px solid $color-text--light;
+      border-top-left-radius: 1rem;
+
+      &:not(.react-datepicker__header--has-time-select) {
+        border-top-right-radius: 1rem;
+      }
+    }
+
+    &__input-time-container {
+      width: auto;
+      display: flex;
+      float: none;
+      padding: 0.5rem 1rem;
+      margin: 0;
+      border-top: 1px solid $color-text--light;
+      align-items: center;
+      justify-content: center;
+
+      .react-datepicker {
+        &-time__caption {
+          font-weight: $font-weight--500;
+          flex-shrink: 0;
+        }
+
+        &-time__input-container {
+          display: block;
+        }
+
+        &-time__input {
+          margin-left: 1rem;
+          display: flex;
+
+          input[type="time"] {
+            flex-grow: 1;
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            border: 1px solid $color-text--light;
+            @include radius(0.25rem);
+            padding: 0.25rem 0.5rem;
+          }
+        }
+      }
+    }
+
+    &__day--outside-month {
+      color: rgba($color-black, 0.5);
+    }
+
+    &__current-month {
+      @include font__size(18px);
+      @include line__height(26px);
+      color: $color-text;
+      font-weight: $font-weight--500;
+      padding-bottom: 0.5rem;
+    }
+
+    &__year-dropdown,
+    &__month-dropdown,
+    &__month-year-dropdown {
+      background: $color-white;
+      border-color: $color-text--light;
+      @include radius(0.5rem);
+
+      &:first-of-type {
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+      }
+
+      &:last-of-type {
+        border-bottom-left-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+      }
+    }
+
+    &__year-option,
+    &__month-option,
+    &__month-year-option {
+      &:hover {
+        background: $color-background--light;
+        color: $color-text;
+      }
+    }
+
+    &__year-read-view--down-arrow,
+    &__month-read-view--down-arrow,
+    &__month-year-read-view--down-arrow,
+    &__navigation-icon::before {
+      border-width: 2px 2px 0 0;
+      border-color: $color-text;
+    }
+
+    &__year-read-view,
+    &__year-read-view,
+    &__month-read-view,
+    &__month-read-view,
+    &__month-year-read-view,
+    &__month-year-read-view {
+      &:hover {
+        .react-datepicker {
+          &__year-read-view--down-arrow,
+          &__month-read-view--down-arrow,
+          &__year-read-view--down-arrow,
+          &__month-read-view--down-arrow,
+          &__year-read-view--down-arrow,
+          &__month-read-view--down-arrow {
+            border-top-color: $color-text;
+          }
+        }
+      }
+    }
+
+    &__year-read-view--down-arrow,
+    &__month-read-view--down-arrow,
+    &__month-year-read-view--down-arrow {
+      top: 4px;
+    }
+
+    &__navigation {
+      top: 6px;
+    }
+
+    &__year-option,
+    &__month-option,
+    &__month-year-option {
+      &:first-of-type {
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+      }
+    }
+
+    &__year-option,
+    &__month-option,
+    &__month-year-option {
+      &:last-of-type {
+        border-bottom-left-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+      }
+    }
+
+    &__day--today,
+    &__month-text--today,
+    &__quarter-text--today,
+    &__year-text--today {
+      border-radius: 0.3rem;
+      background-color: $color-background--light;
+      color: $color-text;
+      font-weight: $font-weight--400;
+    }
+
+    &__navigation {
+      &--years {
+        &-upcoming,
+        &-previous {
+          &:after {
+            content: "";
+            border-width: 2px 2px 0 0;
+            border-style: solid;
+            border-color: $color-text;
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            margin-top: -4px;
+          }
+        }
+
+        &-upcoming {
+          &:after {
+            margin-top: -4px;
+          }
+        }
+
+        &-previous {
+          &:after {
+            margin-top: -8px;
+            transform: translate(-50%, -50%) rotate(135deg);
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+// #####################
+// Animations
+// #####################
+
+@keyframes rotate360 {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes arrow {
+  0% {
+    transform: translate(0);
+  }
+  25% {
+    transform: translate(-0.25rem);
+  }
+  75% {
+    transform: translate(0.25rem);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes live {
+  0%,
+  100% {
+    border-width: 0.25rem;
+  }
+  50% {
+    border-width: 0;
+  }
+}
+
+@keyframes heartBeat {
+  0% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+
+  14% {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+
+  28% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+
+  42% {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+
+  70% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba($color-error, 0.3),
+      0 0 0 1rem rgba($color-error, 0.3), 0 0 0 2rem rgba($color-error, 0.3),
+      0 0 0 3rem rgba($color-error, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 1rem rgba($color-error, 0.3),
+      0 0 0 2rem rgba($color-error, 0.3), 0 0 0 3rem rgba($color-error, 0.3),
+      0 0 0 4rem rgba($color-error, 0);
+  }
+}
+
+@keyframes rippleSml {
+  0% {
+    box-shadow: 0 0 0 0 rgba($color-error, 0.3),
+      0 0 0 0.5rem rgba($color-error, 0.3), 0 0 0 1rem rgba($color-error, 0.3),
+      0 0 0 1.5rem rgba($color-error, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 0.5rem rgba($color-error, 0.3),
+      0 0 0 1rem rgba($color-error, 0.3), 0 0 0 1.5rem rgba($color-error, 0.3),
+      0 0 0 2rem rgba($color-error, 0);
+  }
+}
+
+@keyframes sos {
+  0%,
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  25%,
+  75% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes progress {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: calc(100% - 4rem);
+  }
+}
+
+@keyframes arrowY {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0, -0.25rem);
+  }
+  75% {
+    transform: translate(0, 0.25rem);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+// Camera Lens
+@keyframes lensInner {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(20deg) scale(0.95);
+  }
+  75% {
+    transform: rotate(-20deg) scale(0.95);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes lensOuterTL {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50%,
+  75% {
+    transform: translate(5px, 5px);
+  }
+}
+
+@keyframes lensOuterTR {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50%,
+  75% {
+    transform: translate(-5px, 5px);
+  }
+}
+
+@keyframes lensOuterBL {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50%,
+  75% {
+    transform: translate(5px, -5px);
+  }
+}
+
+@keyframes lensOuterBR {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50%,
+  75% {
+    transform: translate(-5px, -5px);
+  }
+}
+
+// Loader
+
+@keyframes loaderIcon {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

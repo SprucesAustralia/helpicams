@@ -1,0 +1,54 @@
+// ########################
+// Master SASS HELPI
+// ########################
+
+// # Google Font
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+// # Packages
+@import "bootstrap/scss/bootstrap";
+@import 'react-toastify/dist/ReactToastify.css';
+@import 'react-phone-number-input/style.css';
+@import "react-datepicker/dist/react-datepicker.css";
+
+// Application
+
+// 1. Utilities
+@import 
+"@/sass/utilities/variables", 
+"@/sass/utilities/functions",
+"@/sass/utilities/mixins", 
+"@/sass/utilities/animation";
+
+// 2. Base
+@import 
+"@/sass/base/reset", 
+"@/sass/base/typography", 
+"@/sass/base/global";
+
+// 3. Component
+@import 
+"@/sass/components/form", 
+"@/sass/components/button",
+"@/sass/components/table",
+"@/sass/components/dropdown",
+"@/sass/components/select",
+"@/sass/components/modal",
+"@/sass/components/phone-input",
+"@/sass/components/datetime";
+
+// 4. Layout
+@import 
+"@/sass/layout/navigation",
+"@/sass/layout/header";
+
+// 5. Pages
+@import
+"@/sass/pages/authentication",
+"@/sass/pages/dashboard",
+"@/sass/pages/cameraManagement",
+"@/sass/pages/not-found";
+
+// 6. Vendor
+@import "@/sass/vendor/slick/slick.scss",
+"@/sass/vendor/slick/slick-theme.scss";
