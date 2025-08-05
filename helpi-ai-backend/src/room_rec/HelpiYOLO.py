@@ -2,6 +2,8 @@
 """
 Created on Fri Jul 18 11:21:49 2025
 
+Code runs as part of auto launched EC2 instance to carry out room number recognition from the Kinesis Video Stream
+
 @author: PC
 """
 
@@ -32,7 +34,7 @@ yolo_device = '0' if torch.cuda.is_available() else 'cpu'
 
 REGION = "ap-southeast-2"
 ACCESS_KEY = "AKIA47CRU6AS23EMTWWP"
-SECRET_KEY = "yto5a0e/W7yQvCUbvW5JXCi3og7e/XYeP4TaPh6T"
+SECRET_KEY =    #  your secret key needs to go here
 MODEL_PATH = "best.pt"  # Path to your YOLO model
 MONGO_CON = "mongodb+srv://helpiai:kA6yV4StLPbFyJuh@helpiai.tkldcju.mongodb.net/helpiai?retryWrites=true&w=majority&appName=helpiai"
 
