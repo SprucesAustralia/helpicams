@@ -1,4 +1,7 @@
 export const API = {
+  // New endpoint for Room Recognition
+
+  fetchRoom: "/fetch-room",
   login: `/login`,
   refreshToken: `/regenerate-tokens`,
   hotelList: `/fetch-hotels`,

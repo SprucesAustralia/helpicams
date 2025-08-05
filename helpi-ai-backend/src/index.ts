@@ -5,13 +5,16 @@ const main = async () => {
     "Express server started on port: " + (process.env.PORT || 3000);
   server.listen(process.env.PORT || 3000, () => logger.info(SERVER_START_MSG));
 };
-
+console.log("✅ Pre-start needs to be called here...");
 if (process.env.NODE_ENV !== "production") {
   import("./pre-start")
     .then(async () => {
       main();
     })
-    .catch((err) => {});
+    .catch((err) => {
+      console.error("❌ Pre-start failed. Server not started.");
+      console.error(err);
+    });
 } else {
   main();
 }
