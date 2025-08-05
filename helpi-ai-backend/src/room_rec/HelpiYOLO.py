@@ -18,7 +18,7 @@ from collections import defaultdict
 from botocore.exceptions import ClientError
 import easyocr
 from ultralytics import YOLO
-from pymongo import MongoClient
+from pymongo import MongoClient # type: ignore
 import torch
 
 import warnings
