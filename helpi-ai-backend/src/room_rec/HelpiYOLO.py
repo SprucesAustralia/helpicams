@@ -34,7 +34,7 @@ yolo_device = '0' if torch.cuda.is_available() else 'cpu'
 
 REGION = "ap-southeast-2"
 ACCESS_KEY = "AKIA47CRU6AS23EMTWWP"
-SECRET_KEY =    #  your secret key needs to go here
+SECRET_KEY =  ""  #  your secret key needs to go here
 MODEL_PATH = "best.pt"  # Path to your YOLO model
 MONGO_CON = "mongodb+srv://helpiai:kA6yV4StLPbFyJuh@helpiai.tkldcju.mongodb.net/helpiai?retryWrites=true&w=majority&appName=helpiai"
 
