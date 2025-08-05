@@ -16,4 +16,5 @@ export interface CameraInterface extends Document {
   is_active: boolean;
   sos: boolean;
   status: string;
+  detecting: boolean;
 }

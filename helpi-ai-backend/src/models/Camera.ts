@@ -28,6 +28,7 @@ const CameraSchema: Schema = new Schema(
     is_active: { type: Boolean, default: true },
     sos: { type: Boolean, default: false },
     status: { type: String },
+    detecting: { type: Boolean, default: false },
   },
   { timestamps: true, versionKey: false }
 );

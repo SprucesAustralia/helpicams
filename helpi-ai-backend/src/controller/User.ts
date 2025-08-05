@@ -1,7 +1,7 @@
 import { RequestHandler } from "express";
 import { User } from "../models/User";
 import { compareSync, hashSync } from "bcryptjs";
-import { sign, verify } from "jsonwebtoken";
+import { sign, verify, SignOptions } from "jsonwebtoken";
 import { roles } from "../config/constants";
 import { randomAccountId } from "../utils/GenerateAccountNo";
 import { UserHotel } from "../models/UserHotel";
@@ -178,7 +178,7 @@ export const updateUser: RequestHandler = async (req, res) => {
         },
         process.env.JWT_SECRET as string,
         {
-          expiresIn: process.env.JWT_EXPIRY,
+          expiresIn: process.env.JWT_EXPIRY as SignOptions["expiresIn"],
         }
       );
       refresh_token = sign(
@@ -189,7 +189,7 @@ export const updateUser: RequestHandler = async (req, res) => {
         },
         process.env.JWT_SECRET as string,
         {
-          expiresIn: process.env.REFRESH_EXPIRY,
+          expiresIn: process.env.REFRESH_EXPIRY as SignOptions["expiresIn"],
         }
       );
     }
@@ -266,7 +266,7 @@ export const login: RequestHandler = async (req, res) => {
       },
       process.env.JWT_SECRET as string,
       {
-        expiresIn: process.env.JWT_EXPIRY,
+        expiresIn: process.env.JWT_EXPIRY as SignOptions["expiresIn"],
       }
     );
     const refresh_token = sign(
@@ -277,7 +277,7 @@ export const login: RequestHandler = async (req, res) => {
       },
       process.env.JWT_SECRET as string,
       {
-        expiresIn: process.env.REFRESH_EXPIRY,
+        expiresIn: process.env.REFRESH_EXPIRY as SignOptions["expiresIn"],
       }
     );
 
@@ -381,7 +381,7 @@ export const regenerateTokens: RequestHandler = async (req, res) => {
         },
         process.env.JWT_SECRET as string,
         {
-          expiresIn: process.env.JWT_EXPIRY,
+          expiresIn: process.env.JWT_EXPIRY as SignOptions["expiresIn"],
         }
       );
       const refreshToken = sign(
@@ -392,7 +392,7 @@ export const regenerateTokens: RequestHandler = async (req, res) => {
         },
         process.env.JWT_SECRET as string,
         {
-          expiresIn: process.env.REFRESH_EXPIRY,
+          expiresIn: process.env.REFRESH_EXPIRY as SignOptions["expiresIn"],
         }
       );
 

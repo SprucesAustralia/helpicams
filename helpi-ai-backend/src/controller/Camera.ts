@@ -5,11 +5,15 @@ import aws from "aws-sdk";
 import { pusher } from "../utils/Pusher";
 import { UserHotel } from "../models/UserHotel";
 import { User } from "../models/User";
-import { sign } from "jsonwebtoken";
+import { sign, verify, SignOptions } from "jsonwebtoken";
 import { TaskAssignment } from "../models/TaskAssignment";
 import { Types, isValidObjectId } from "mongoose";
 import { SOSIncident } from "../models/SOSIncedent";
 import { sendSOSMail } from "../service/email_service";
+////////////////////////////////////////////////////////////////////////////////
+import { RoomRecognition } from "../models/RoomRecognition";
+import { TaskRecognition } from "../models/TaskRecognition";
+////////////////////////////////////////////////////////////////////////////////
 
 aws.config.update({
   region: process.env.AWS_REGION,
@@ -17,6 +21,32 @@ aws.config.update({
   secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
 });
 
+// EC2 Instance Launch
+
+import { EC2Client, RunInstancesCommand } from "@aws-sdk/client-ec2";
+
+const ec2Client = new EC2Client({ region: process.env.AWS_REGION });
+
+const runCommand = new RunInstancesCommand({
+  LaunchTemplate: {
+    LaunchTemplateName: "HelpiYOLO_launch",
+    Version: "$Default",
+  },
+  MinCount: 1,
+  MaxCount: 1,
+  KeyName: "myyolokp",
+});
+
+async function launchInstance() {
+  try {
+    const result = await ec2Client.send(runCommand);
+    console.log("Instance launched:", result.Instances?.[0]?.InstanceId);
+  } catch (err) {
+    console.error("Launch failed:", err);
+  }
+}
+
+// Kinesis Video Stream
 const kinesis = new aws.KinesisVideo();
 
 const createKinesisStream = async (channel_name: string) => {
@@ -265,7 +295,13 @@ export const fetchAllCameras: RequestHandler = async (req, res) => {
     }
 
     const cameras = await Camera.aggregate([...aggr]);
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///// temporarily launch room recognition program here - ideally moves to where status='play' is set
+    //launchInstance();
 
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //console.log("fetchAllCameras - response");
+    //console.log(JSON.stringify(cameras, null, 2));
     return res
       .status(200)
       .send({ cameras, total_count: camera_count?.[0]?.count });
@@ -325,6 +361,25 @@ export const activateCamera: RequestHandler = async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(400).send({ message: "Error occured!", error: error });
+  }
+};
+
+export const fetchRoomDetails: RequestHandler = async (req, res) => {
+  try {
+    console.log("finding room recognition details");
+    const filter: any = {}; // Support both user_id and camera_id for flexibility
+    if (req.query.user_id) filter.user_id = req.query.user_id;
+    if (req.query.camera_id) filter.camera_id = req.query.camera_id;
+    const roomDetails = await RoomRecognition.find(filter).sort({
+      createdAt: -1,
+    });
+
+    return res
+      .status(200)
+      .send({ message: "Recognition database found", roomDetails });
+  } catch (error) {
+    console.error(error);
+    return res.status(400).send({ message: "Error occurred!", error });
   }
 };
 
@@ -398,7 +453,7 @@ export const cameraLogin: RequestHandler = async (req, res) => {
       },
       process.env.JWT_SECRET as string,
       {
-        expiresIn: process.env.JWT_EXPIRY,
+        expiresIn: process.env.JWT_EXPIRY as SignOptions["expiresIn"],
       }
     );
 
@@ -477,12 +532,15 @@ export const signal: RequestHandler = async (req, res) => {
     if (req.query.action === "play") {
       await Camera.findByIdAndUpdate(req.cameraUserData.cameraId, {
         status: "play",
+        detecting: false,
       });
+      //launchInstance();
     }
 
     if (req.query.action === "stop") {
       await Camera.findByIdAndUpdate(req.cameraUserData.cameraId, {
         status: "stop",
+        detecting: false,
         sos: false,
       });
       await User.findByIdAndUpdate(req.cameraUserData.userId, { camera: null });

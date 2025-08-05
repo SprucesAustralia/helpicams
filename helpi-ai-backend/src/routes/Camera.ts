@@ -9,6 +9,7 @@ import {
   deactivateCamera,
   delinkCamera,
   fetchAllCameras,
+  fetchRoomDetails,
   fetchCameraDetails,
   fetchCameraDetailsById,
   fetchHlsStreamSessionUrl,
@@ -27,6 +28,7 @@ route.post("/pair-camera", pairCamera);
 route.get("/fetch-camera", fetchCameraDetails);
 route.get("/fetch-camera-by-id", fetchCameraDetailsById);
 route.get("/fetch-cameras", isAuthenticated, fetchAllCameras);
+route.get("/fetch-room", fetchRoomDetails);
 route.post("/update-camera", isAuthenticated, updateCamera);
 route.get("/deactivate-camera", isAuthenticated, deactivateCamera);
 route.get("/activate-camera", isAuthenticated, activateCamera);
